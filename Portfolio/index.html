@@ -1,0 +1,289 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Harinath — Junior DevOps Engineer passionate about cloud computing, automation, and CI/CD.">
+  <title>Harinath | Junior DevOps Engineer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d18;
+      --surface: #0d1524;
+      --surface-raised: #111c2e;
+      --line: rgba(181, 198, 222, .14);
+      --text: #eef3fb;
+      --muted: #a4b0c2;
+      --green: #4ade80;
+      --green-deep: #173d2a;
+      --max: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    .wrap { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 13, 24, .88);
+      backdrop-filter: blur(14px);
+    }
+    .nav-row { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { text-decoration: none; font-size: 1.05rem; font-weight: 750; letter-spacing: -.04em; }
+    .brand span { color: var(--green); }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 3vw, 34px); }
+    .nav-links a { color: #c5cfdd; font-size: .88rem; text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--green); }
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface-raised);
+      color: var(--text);
+      padding: 9px 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .hero { padding: clamp(72px, 12vw, 144px) 0 92px; }
+    .hero-inner { max-width: 800px; }
+    .eyebrow { margin: 0 0 12px; color: var(--green); font-size: .91rem; font-weight: 650; letter-spacing: .02em; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(2.8rem, 8vw, 5.7rem); line-height: 1.04; letter-spacing: -.065em; }
+    h1 span { color: var(--green); }
+    .role { margin: 20px 0 12px; color: #cdd7e5; font-size: clamp(1.15rem, 2.2vw, 1.45rem); font-weight: 650; }
+    .intro { max-width: 680px; margin: 0; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.1rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid var(--green);
+      border-radius: 9px;
+      color: #07130b;
+      background: var(--green);
+      font-size: .92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #6cf094; }
+    .button.secondary { color: var(--green); background: transparent; }
+    .button.secondary:hover { color: #07130b; background: var(--green); }
+    .hero-foot { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: #8f9db2; font-size: .76rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+    .hero-foot span + span::before { content: "·"; margin-right: 22px; color: var(--green); }
+    section.content-section { padding: 82px 0; border-top: 1px solid var(--line); }
+    .section-heading { margin: 0 0 12px; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; letter-spacing: -.045em; }
+    .section-kicker { margin: 0 0 10px; color: var(--green); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .section-copy { max-width: 700px; margin: 0; color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; }
+    .about-note { padding: 25px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .about-note p { margin: 0; color: #c5cfdd; }
+    .about-note strong { color: var(--green); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+    .skill-card, .project-card { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .skill-card { padding: 22px; }
+    .skill-card h3, .project-card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .skill-card p, .project-card p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .skill-mark { display: grid; width: 38px; height: 38px; margin-bottom: 17px; place-items: center; border: 1px solid rgba(74, 222, 128, .28); border-radius: 10px; color: var(--green); background: rgba(74, 222, 128, .08); font-size: .85rem; font-weight: 750; }
+    .projects-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 18px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+    .project-card { overflow: hidden; }
+    .project-art { display: grid; min-height: 138px; place-items: center; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 50% 100%, rgba(74, 222, 128, .17), transparent 58%), linear-gradient(135deg, #111d30, #0c1422); }
+    .project-art span { display: grid; width: 54px; height: 54px; place-items: center; border: 1px solid rgba(74, 222, 128, .38); border-radius: 16px; color: var(--green); background: rgba(8, 13, 24, .65); font-size: 1.3rem; font-weight: 700; }
+    .project-body { padding: 20px; }
+    .project-type { display: block; margin-bottom: 9px; color: var(--green); font-size: .73rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .tags span { padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; color: #bdc8d8; font-size: .72rem; }
+    .contact-panel { display: flex; justify-content: space-between; align-items: center; gap: 28px; padding: clamp(24px, 5vw, 42px); border: 1px solid rgba(74, 222, 128, .22); border-radius: 16px; background: linear-gradient(125deg, rgba(74, 222, 128, .08), rgba(17, 28, 46, .78) 48%); }
+    .contact-panel .section-heading { margin-bottom: 8px; }
+    .contact-panel p { max-width: 600px; margin: 0; color: var(--muted); }
+    footer { padding: 24px 0 32px; border-top: 1px solid var(--line); color: #8592a5; font-size: .83rem; }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    @media (max-width: 760px) {
+      .about-grid { grid-template-columns: 1fr; gap: 24px; }
+      .skills-grid, .projects-grid { grid-template-columns: 1fr 1fr; }
+      .contact-panel { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(calc(100% - 32px), var(--max)); }
+      .nav-row { min-height: 64px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { display: none; position: absolute; inset: 64px 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 14px; border-bottom: 1px solid var(--line); background: #0b1220; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 8px; }
+      .hero { padding-top: 82px; }
+      .hero-foot { gap: 8px 12px; }
+      .hero-foot span + span::before { margin-right: 12px; }
+      section.content-section { padding: 64px 0; }
+      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Harinath, home">Harinath<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <div class="nav-links" id="primary-nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-inner">
+        <p class="eyebrow">Hello, I'm</p>
+        <h1>Harinath<span>.</span></h1>
+        <p class="role">Junior DevOps Engineer</p>
+        <p class="intro">Passionate about DevOps, cloud computing, automation, and CI/CD. I enjoy building reliable, scalable infrastructure with modern technologies.</p>
+        <div class="actions">
+          <a class="button" href="#projects">View Projects</a>
+          <a class="button secondary" href="#contact">Get in Touch</a>
+        </div>
+        <div class="hero-foot" aria-label="Areas of interest">
+          <span>Cloud Computing</span>
+          <span>CI/CD</span>
+          <span>Automation</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <p class="section-kicker">A little about me</p>
+          <h2 class="section-heading">Building a strong foundation in DevOps.</h2>
+          <p class="section-copy">I'm Harinath, a junior DevOps engineer interested in the tools and practices that help teams ship software smoothly. I'm focused on cloud computing, automation, and continuous integration and delivery.</p>
+        </div>
+        <aside class="about-note">
+          <p><strong>What I care about</strong><br>Clear, repeatable workflows; infrastructure that can grow with a project; and learning how to make software delivery more dependable.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content-section" id="skills">
+      <div class="wrap">
+        <p class="section-kicker">What I'm learning</p>
+        <h2 class="section-heading">Skills &amp; interests</h2>
+        <p class="section-copy">The areas I’m building experience in and enjoy exploring.</p>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-mark" aria-hidden="true">CL</div>
+            <h3>Cloud computing</h3>
+            <p>Cloud platforms, scalable infrastructure, and the fundamentals of reliable services.</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-mark" aria-hidden="true">CI</div>
+            <h3>CI/CD</h3>
+            <p>Automating build, test, and delivery steps to support consistent releases.</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-mark" aria-hidden="true">AU</div>
+            <h3>Automation</h3>
+            <p>Reducing repetitive work with practical scripts and repeatable workflows.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="projects">
+      <div class="wrap">
+        <div class="projects-top">
+          <div>
+            <p class="section-kicker">Selected work</p>
+            <h2 class="section-heading">Projects</h2>
+            <p class="section-copy">A few areas of work to showcase. Replace these sample cards with your own project details and links.</p>
+          </div>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-art" aria-hidden="true"><span>01</span></div>
+            <div class="project-body">
+              <span class="project-type">Sample project</span>
+              <h3>CI/CD pipeline</h3>
+              <p>Describe a pipeline you built, the steps you automated, and what changed for the release process.</p>
+              <div class="tags"><span>CI/CD</span><span>Automation</span></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-art" aria-hidden="true"><span>02</span></div>
+            <div class="project-body">
+              <span class="project-type">Sample project</span>
+              <h3>Cloud infrastructure</h3>
+              <p>Share an infrastructure project, the cloud services involved, and how you approached reliability.</p>
+              <div class="tags"><span>Cloud</span><span>Infrastructure</span></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-art" aria-hidden="true"><span>03</span></div>
+            <div class="project-body">
+              <span class="project-type">Sample project</span>
+              <h3>Deployment automation</h3>
+              <p>Show how you made an application deployment more repeatable, from setup through delivery.</p>
+              <div class="tags"><span>DevOps</span><span>Deployment</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <p class="section-kicker">Contact</p>
+            <h2 class="section-heading">Let's connect.</h2>
+            <p>Interested in DevOps, cloud, or automation? Add your preferred email or profile link here so people can reach you.</p>
+          </div>
+          <a class="button" href="mailto:">Email me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© <span id="year"></span> Harinath</span>
+      <span>Junior DevOps Engineer · Cloud · CI/CD · Automation</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      nav.classList.toggle('open', !isOpen);
+    });
+    nav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        menuButton.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('open');
+      }
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
