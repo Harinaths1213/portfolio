@@ -137,6 +137,29 @@
     .contact-panel p a:hover { text-decoration: underline; }
     footer { padding: 24px 0 32px; border-top: 1px solid var(--line); color: #8592a5; font-size: .83rem; }
     .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    .arch { margin: 22px 0 0; padding: 22px 20px 18px; border: 1px solid var(--line); border-radius: 14px; background: radial-gradient(ellipse at 50% 0%, rgba(74, 222, 128, .07), transparent 60%), #0a1120; }
+    .arch figcaption { margin-bottom: 16px; color: #dce6f4; font-size: .73rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .arch-flow { display: flex; align-items: stretch; }
+    .arch-col { display: flex; flex: 1 1 0; min-width: 0; flex-direction: column; gap: 10px; }
+    .arch-label { color: var(--green); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
+    .arch-nodes { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 10px; }
+    .arch-node { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-raised); text-align: center; }
+    .arch-node b { display: block; color: var(--text); font-size: .86rem; line-height: 1.35; }
+    .arch-node small { display: block; color: var(--muted); font-size: .74rem; line-height: 1.4; }
+    .arch-node.core { padding: 14px; border-color: rgba(74, 222, 128, .55); background: linear-gradient(160deg, rgba(74, 222, 128, .1), var(--surface-raised) 60%); box-shadow: 0 0 26px rgba(74, 222, 128, .1); }
+    .arch-node.core ul { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); color: #c5cfdd; font-size: .78rem; line-height: 1.7; list-style: none; }
+    .arch-link { position: relative; flex: 0 0 30px; align-self: center; height: 2px; margin-top: 22px; background: rgba(74, 222, 128, .45); }
+    .arch-link::before, .arch-link::after { content: ""; position: absolute; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .arch-link::before { left: -4px; }
+    .arch-link::after { right: -4px; }
+    .arch-note { margin: 16px 0 0; color: #8f9db2; font-size: .78rem; text-align: center; }
+    @media (max-width: 860px) {
+      .arch-flow { flex-direction: column; }
+      .arch-link { flex-basis: 26px; width: 2px; height: auto; margin: 6px auto; }
+      .arch-link::before, .arch-link::after { left: -3px; right: auto; }
+      .arch-link::before { top: -4px; }
+      .arch-link::after { top: auto; bottom: -4px; }
+    }
     @media (max-width: 760px) {
       .about-grid { grid-template-columns: 1fr; gap: 24px; }
       .skills-grid, .projects-grid { grid-template-columns: 1fr 1fr; }
@@ -295,6 +318,37 @@
                 <li><strong>Image generation</strong>Cloudflare Workers AI with FLUX.1-schnell.</li>
                 <li><strong>Deployment</strong>Cloudflare Pages.</li>
               </ul>
+              <figure class="arch">
+                <figcaption>Architecture</figcaption>
+                <div class="arch-flow">
+                  <div class="arch-col">
+                    <span class="arch-label">Frontend</span>
+                    <div class="arch-nodes">
+                      <div class="arch-node"><b>Chat UI</b><small>React · Tailwind CSS</small></div>
+                      <div class="arch-node"><b>Cloudflare Pages</b><small>Static hosting</small></div>
+                    </div>
+                  </div>
+                  <div class="arch-link" aria-hidden="true"></div>
+                  <div class="arch-col">
+                    <span class="arch-label">Services</span>
+                    <div class="arch-nodes">
+                      <div class="arch-node core"><b>FastAPI companion</b><small>Runs on the model's computer</small>
+                        <ul><li>Streamed responses</li><li>SQLite chat history</li><li>Prompts to Ollama</li></ul>
+                      </div>
+                      <div class="arch-node"><b>Cloudflare Workers AI</b><small>Image requests</small></div>
+                    </div>
+                  </div>
+                  <div class="arch-link" aria-hidden="true"></div>
+                  <div class="arch-col">
+                    <span class="arch-label">Models</span>
+                    <div class="arch-nodes">
+                      <div class="arch-node"><b>Ollama · Qwen2.5 7B</b><small>Local chat inference</small></div>
+                      <div class="arch-node"><b>FLUX.1-schnell</b><small>Image generation</small></div>
+                    </div>
+                  </div>
+                </div>
+                <p class="arch-note">Chat needs the local FastAPI/Ollama companion running; image generation runs on Cloudflare.</p>
+              </figure>
               <div class="tags" role="list" aria-label="Max Power AI technology stack">
                 <span role="listitem">React</span>
                 <span role="listitem">Tailwind CSS</span>
@@ -339,6 +393,42 @@
                 <li>Estimator screenshot coming soon</li>
                 <li>Chat widget screenshot coming soon</li>
               </ul>
+              <figure class="arch">
+                <figcaption>Architecture</figcaption>
+                <div class="arch-flow">
+                  <div class="arch-col">
+                    <span class="arch-label">Visitor</span>
+                    <div class="arch-nodes">
+                      <div class="arch-node"><b>Callback form</b><small>+91 number check</small></div>
+                      <div class="arch-node"><b>Estimator · AI chat</b><small>Fills the form</small></div>
+                    </div>
+                  </div>
+                  <div class="arch-link" aria-hidden="true"></div>
+                  <div class="arch-col">
+                    <span class="arch-label">Frontend</span>
+                    <div class="arch-nodes">
+                      <div class="arch-node"><b>React + Vite</b><small>Cloudflare Pages</small></div>
+                    </div>
+                  </div>
+                  <div class="arch-link" aria-hidden="true"></div>
+                  <div class="arch-col">
+                    <span class="arch-label">Backend</span>
+                    <div class="arch-nodes">
+                      <div class="arch-node core"><b>FastAPI on Render</b><small>REST API</small>
+                        <ul><li>Honeypot + per-IP limit</li><li>Save to SQLite first</li><li>Background alerts</li></ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-link" aria-hidden="true"></div>
+                  <div class="arch-col">
+                    <span class="arch-label">Outputs</span>
+                    <div class="arch-nodes">
+                      <div class="arch-node"><b>Owner alerts</b><small>WhatsApp · Telegram · Email</small></div>
+                      <div class="arch-node"><b>Gemini AI</b><small>Chat replies</small></div>
+                    </div>
+                  </div>
+                </div>
+              </figure>
               <div class="tags" role="list" aria-label="JSM Infotech technology stack">
                 <span role="listitem">React</span>
                 <span role="listitem">Vite</span>
@@ -374,6 +464,42 @@
                 <li><strong>Monitoring</strong>Prometheus and Grafana installed on the cluster with Helm.</li>
                 <li class="fact-wide"><strong>Application</strong>An open-source Netflix clone built with Next.js, TypeScript and Sass that fetches titles from the TMDB API. The deployment pipeline around it is the focus of this project.</li>
               </ul>
+              <figure class="arch">
+                <figcaption>Architecture</figcaption>
+                <div class="arch-flow">
+                  <div class="arch-col">
+                    <span class="arch-label">Source</span>
+                    <div class="arch-nodes">
+                      <div class="arch-node"><b>GitHub</b><small>Next.js app code</small></div>
+                    </div>
+                  </div>
+                  <div class="arch-link" aria-hidden="true"></div>
+                  <div class="arch-col">
+                    <span class="arch-label">CI · Jenkins</span>
+                    <div class="arch-nodes">
+                      <div class="arch-node core"><b>Secure pipeline</b><small>EC2 build server</small>
+                        <ul><li>SonarQube analysis</li><li>OWASP Dependency-Check</li><li>Trivy FS + image scan</li><li>Docker build</li></ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-link" aria-hidden="true"></div>
+                  <div class="arch-col">
+                    <span class="arch-label">Registry</span>
+                    <div class="arch-nodes">
+                      <div class="arch-node"><b>Docker Hub</b><small>Container image</small></div>
+                    </div>
+                  </div>
+                  <div class="arch-link" aria-hidden="true"></div>
+                  <div class="arch-col">
+                    <span class="arch-label">Deploy · Observe</span>
+                    <div class="arch-nodes">
+                      <div class="arch-node"><b>Argo CD → EKS</b><small>LoadBalancer Service</small></div>
+                      <div class="arch-node"><b>Prometheus + Grafana</b><small>Cluster monitoring</small></div>
+                    </div>
+                  </div>
+                </div>
+                <p class="arch-note">Infrastructure provisioned with Terraform: EC2 build server, EKS cluster and VPC.</p>
+              </figure>
               <div class="tags" role="list" aria-label="Netflix DevSecOps technology stack">
                 <span role="listitem">AWS</span>
                 <span role="listitem">EKS</span>
