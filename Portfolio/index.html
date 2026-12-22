@@ -355,6 +355,42 @@
               </div>
             </div>
           </article>
+          <article class="project-card featured-project" aria-labelledby="netflix-devsecops-title">
+            <div class="project-art" aria-hidden="true"><span>NX</span></div>
+            <div class="project-body">
+              <span class="project-type">DevSecOps · Hands-on deployment project</span>
+              <h3 id="netflix-devsecops-title">Netflix Clone – DevSecOps Deployment on AWS EKS</h3>
+              <p>Deploying an open-source Netflix-style Next.js app to Kubernetes on AWS using a DevSecOps workflow: infrastructure as code, a security-scanned Jenkins pipeline, GitOps delivery and cluster monitoring.</p>
+              <ul class="project-facts">
+                <li><strong>Infrastructure</strong>Terraform provisions an EC2 build server (Jenkins, SonarQube, Docker and Trivy installed through user data) and an EKS cluster with its VPC.</li>
+                <li><strong>Pipeline</strong>Jenkins runs SonarQube analysis, an OWASP Dependency-Check scan and Trivy file-system and image scans before building and pushing the Docker image.</li>
+                <li><strong>Delivery</strong>Argo CD deploys the app to EKS from Kubernetes manifests (Deployment plus a LoadBalancer Service).</li>
+                <li><strong>Monitoring</strong>Prometheus and Grafana installed on the cluster with Helm.</li>
+                <li class="fact-wide"><strong>Application</strong>An open-source Netflix clone built with Next.js, TypeScript and Sass that fetches titles from the TMDB API. The deployment pipeline around it is the focus of this project.</li>
+              </ul>
+              <div class="tags" role="list" aria-label="Netflix DevSecOps technology stack">
+                <span role="listitem">AWS</span>
+                <span role="listitem">EKS</span>
+                <span role="listitem">EC2</span>
+                <span role="listitem">Terraform</span>
+                <span role="listitem">Jenkins</span>
+                <span role="listitem">SonarQube</span>
+                <span role="listitem">OWASP Dependency-Check</span>
+                <span role="listitem">Trivy</span>
+                <span role="listitem">Docker</span>
+                <span role="listitem">Kubernetes</span>
+                <span role="listitem">Argo CD</span>
+                <span role="listitem">Helm</span>
+                <span role="listitem">Prometheus</span>
+                <span role="listitem">Grafana</span>
+                <span role="listitem">Next.js</span>
+              </div>
+              <div class="project-links">
+                <a class="button" href="https://github.com/Harinaths1213/Netflix-Devsecops-Deployment" target="_blank" rel="noopener noreferrer" aria-label="Open the Netflix DevSecOps deployment repository on GitHub in a new tab">Deployment code</a>
+                <a class="button secondary" href="https://github.com/Harinaths1213/Netflix-project" target="_blank" rel="noopener noreferrer" aria-label="Open the Netflix clone application repository on GitHub in a new tab">Application code</a>
+              </div>
+            </div>
+          </article>
           <article class="project-card">
             <div class="project-art" aria-hidden="true"><span>01</span></div>
             <div class="project-body">
