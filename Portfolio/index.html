@@ -113,6 +113,18 @@
     .project-type { display: block; margin-bottom: 9px; color: var(--green); font-size: .73rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
     .tags span { padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; color: #bdc8d8; font-size: .72rem; }
+    .featured-project { grid-column: 1 / -1; }
+    .featured-project .project-art { min-height: 112px; }
+    .project-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; margin: 20px 0 0; padding: 0; list-style: none; }
+    .project-facts li { min-width: 0; color: var(--muted); font-size: .88rem; }
+    .project-facts strong { display: block; margin-bottom: 3px; color: #dce6f4; font-size: .73rem; letter-spacing: .08em; text-transform: uppercase; }
+    .project-facts .fact-wide { grid-column: 1 / -1; }
+    .feature-list { margin: 4px 0 0; padding-left: 18px; columns: 2; column-gap: 28px; }
+    .feature-list li { margin-bottom: 4px; break-inside: avoid; }
+    .shot-placeholders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+    .shot-placeholders li { display: grid; min-height: 84px; place-items: center; padding: 10px; border: 1px dashed rgba(74, 222, 128, .3); border-radius: 10px; color: #8f9db2; background: rgba(255, 255, 255, .02); font-size: .76rem; text-align: center; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .project-links .button { min-height: 40px; padding-inline: 14px; font-size: .82rem; }
     .contact-panel { display: flex; justify-content: space-between; align-items: center; gap: 28px; padding: clamp(24px, 5vw, 42px); border: 1px solid rgba(74, 222, 128, .22); border-radius: 16px; background: linear-gradient(125deg, rgba(74, 222, 128, .08), rgba(17, 28, 46, .78) 48%); }
     .contact-panel .section-heading { margin-bottom: 8px; }
     .contact-panel p { max-width: 600px; margin: 0; color: var(--muted); }
@@ -137,6 +149,8 @@
       .hero-foot span + span::before { margin-right: 12px; }
       section.content-section { padding: 64px 0; }
       .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+      .project-facts, .shot-placeholders { grid-template-columns: 1fr; }
+      .feature-list { columns: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -263,6 +277,84 @@
           </div>
         </div>
         <div class="projects-grid">
+          <article class="project-card featured-project" aria-labelledby="max-power-ai-title">
+            <div class="project-art" aria-hidden="true"><span>MP</span></div>
+            <div class="project-body">
+              <span class="project-type">Featured project</span>
+              <h3 id="max-power-ai-title">Max Power AI</h3>
+              <p>A modern AI chat workspace with a dark, responsive interface.</p>
+              <ul class="project-facts">
+                <li><strong>Features</strong>Streamed chat responses, saved conversation history, voice input, and AI image generation.</li>
+                <li><strong>Chat architecture</strong>The frontend connects to a local FastAPI/Ollama companion on the computer running the model. Chat inference requires that companion to be running; the Pages deployment does not provide shared hosted chat inference by itself.</li>
+                <li><strong>Image generation</strong>Cloudflare Workers AI with FLUX.1-schnell.</li>
+                <li><strong>Deployment</strong>Cloudflare Pages.</li>
+              </ul>
+              <div class="tags" role="list" aria-label="Max Power AI technology stack">
+                <span role="listitem">React</span>
+                <span role="listitem">Tailwind CSS</span>
+                <span role="listitem">Python</span>
+                <span role="listitem">FastAPI</span>
+                <span role="listitem">SQLite</span>
+                <span role="listitem">Ollama</span>
+                <span role="listitem">Qwen2.5 7B</span>
+              </div>
+              <div class="project-links">
+                <a class="button" href="https://max-power-ai.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open Max Power AI live demo in a new tab">Live demo</a>
+                <a class="button secondary" href="https://github.com/Harinaths1213/Max-Power-AI" target="_blank" rel="noopener noreferrer" aria-label="Open Max Power AI source code on GitHub in a new tab">Source code</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card featured-project" aria-labelledby="jsm-infotech-title">
+            <div class="project-art" aria-hidden="true"><span>JSM</span></div>
+            <div class="project-body">
+              <span class="project-type">Full-stack web application · Client project</span>
+              <h3 id="jsm-infotech-title">JSM Infotech – CCTV Business Website</h3>
+              <p>A full-stack marketing and lead-generation website for a CCTV installation company in Vellore. Visitors request a callback, and each inquiry is saved and sent to the owner instantly on WhatsApp, Telegram and email.</p>
+              <ul class="project-facts">
+                <li><strong>My role</strong>Designed, built and deployed the whole project, frontend and backend.</li>
+                <li><strong>Deployment</strong>Frontend on Cloudflare Pages; FastAPI backend on Render.</li>
+                <li class="fact-wide"><strong>Key features</strong>
+                  <ul class="feature-list">
+                    <li>Callback form that checks Indian mobile numbers (+91 / 10 digits)</li>
+                    <li>Instant alerts on WhatsApp, Telegram and email, sent in the background</li>
+                    <li>Every inquiry is saved to the database first, so no lead is lost</li>
+                    <li>AI chat assistant with a swappable provider (runs on Gemini free tier, first built on Claude)</li>
+                    <li>Camera and storage estimator that fills in the callback form with its result</li>
+                    <li>CCTV-style hero where a camera follows the mouse, with an on-screen readout</li>
+                    <li>Day/night comparison slider showing night vision</li>
+                    <li>Local SEO: sitemap, robots.txt, canonical tags, social sharing tags, business address markup, directions QR code</li>
+                    <li>Spam protection with a hidden honeypot field and a per-IP hourly limit</li>
+                    <li>Token-protected admin endpoint; CORS limited to the live domain</li>
+                  </ul>
+                </li>
+              </ul>
+              <ul class="shot-placeholders" aria-label="Screenshots coming soon">
+                <li>Hero section screenshot coming soon</li>
+                <li>Estimator screenshot coming soon</li>
+                <li>Chat widget screenshot coming soon</li>
+              </ul>
+              <div class="tags" role="list" aria-label="JSM Infotech technology stack">
+                <span role="listitem">React</span>
+                <span role="listitem">Vite</span>
+                <span role="listitem">JavaScript</span>
+                <span role="listitem">Python</span>
+                <span role="listitem">FastAPI</span>
+                <span role="listitem">SQLite</span>
+                <span role="listitem">REST API</span>
+                <span role="listitem">Cloudflare Pages</span>
+                <span role="listitem">Render</span>
+                <span role="listitem">Telegram Bot API</span>
+                <span role="listitem">WhatsApp</span>
+                <span role="listitem">SMTP</span>
+                <span role="listitem">Gemini AI</span>
+                <span role="listitem">SEO</span>
+              </div>
+              <div class="project-links">
+                <a class="button" href="https://jsm-infotech.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open JSM Infotech live site in a new tab">Live site</a>
+                <a class="button secondary" href="https://github.com/Harinaths1213/jsm-infotech" target="_blank" rel="noopener noreferrer" aria-label="Open JSM Infotech source code on GitHub in a new tab">Source code</a>
+              </div>
+            </div>
+          </article>
           <article class="project-card">
             <div class="project-art" aria-hidden="true"><span>01</span></div>
             <div class="project-body">
@@ -333,6 +425,7 @@
   </script>
 </body>
 </html>
+
 
 
 
