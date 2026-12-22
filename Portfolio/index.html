@@ -153,9 +153,26 @@
     .arch-link::before { left: -4px; }
     .arch-link::after { right: -4px; }
     .arch-note { margin: 16px 0 0; color: #8f9db2; font-size: .78rem; text-align: center; }
+    .project-card .arch-note { color: #8f9db2; font-size: .78rem; }
+
+    /* Architecture effects */
+    .arch { position: relative; overflow: hidden; isolation: isolate; }
+    .arch::before { content: ""; position: absolute; top: 0; left: 15%; right: 15%; height: 1px; background: linear-gradient(90deg, transparent, var(--green), transparent); opacity: .8; }
+    .arch::after { content: ""; position: absolute; z-index: -1; top: 30%; left: 30%; width: 4px; height: 4px; border-radius: 50%; background: rgba(74, 222, 128, .55); box-shadow: 260px 40px 0 rgba(74, 222, 128, .4), 520px -30px 0 rgba(74, 222, 128, .3), 120px 150px 0 rgba(74, 222, 128, .35), 420px 170px 0 rgba(74, 222, 128, .45), -180px 90px 0 rgba(74, 222, 128, .3); animation: arch-float 6s ease-in-out infinite alternate; }
+    .arch-node { position: relative; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .arch-node:hover { transform: translateY(-3px); border-color: rgba(74, 222, 128, .45); box-shadow: 0 8px 24px rgba(0, 0, 0, .35), 0 0 18px rgba(74, 222, 128, .12); }
+    .arch-node.core { animation: core-glow 3s ease-in-out infinite; }
+    .arch-link { background: linear-gradient(90deg, rgba(74, 222, 128, .2) 0%, rgba(74, 222, 128, .2) 35%, #b7ffd0 50%, rgba(74, 222, 128, .2) 65%, rgba(74, 222, 128, .2) 100%); background-size: 300% 100%; animation: arch-flow 1.8s linear infinite; }
+    .arch-link::before, .arch-link::after { animation: dot-pulse 1.8s ease-in-out infinite; }
+    .arch-link::after { animation-delay: .9s; }
+    @keyframes arch-flow { from { background-position: 100% 0; } to { background-position: 0 0; } }
+    @keyframes arch-flow-v { from { background-position: 0 100%; } to { background-position: 0 0; } }
+    @keyframes dot-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, .6); } 50% { box-shadow: 0 0 0 5px rgba(74, 222, 128, 0); } }
+    @keyframes core-glow { 0%, 100% { box-shadow: 0 0 18px rgba(74, 222, 128, .08); } 50% { box-shadow: 0 0 34px rgba(74, 222, 128, .22); } }
+    @keyframes arch-float { from { transform: translate(0, 0); } to { transform: translate(18px, -14px); } }
     @media (max-width: 860px) {
       .arch-flow { flex-direction: column; }
-      .arch-link { flex-basis: 26px; width: 2px; height: auto; margin: 6px auto; }
+      .arch-link { flex-basis: 26px; width: 2px; height: auto; margin: 6px auto; background: linear-gradient(180deg, rgba(74, 222, 128, .2) 0%, rgba(74, 222, 128, .2) 35%, #b7ffd0 50%, rgba(74, 222, 128, .2) 65%, rgba(74, 222, 128, .2) 100%); background-size: 100% 300%; animation-name: arch-flow-v; }
       .arch-link::before, .arch-link::after { left: -3px; right: auto; }
       .arch-link::before { top: -4px; }
       .arch-link::after { top: auto; bottom: -4px; }
@@ -181,7 +198,7 @@
       .feature-list { columns: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation: none !important; }
     }
   </style>
 </head>
