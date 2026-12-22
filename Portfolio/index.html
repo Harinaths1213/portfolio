@@ -56,7 +56,9 @@
       font: inherit;
       cursor: pointer;
     }
-    .hero { padding: clamp(72px, 12vw, 144px) 0 92px; }
+    .hero { position: relative; isolation: isolate; padding: clamp(72px, 12vw, 144px) 0 92px; }
+    .hero::before { content: ""; position: absolute; z-index: -1; top: 10px; right: -5%; width: min(42vw, 430px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(74, 222, 128, .15), rgba(74, 222, 128, .05) 45%, transparent 72%); filter: blur(8px); pointer-events: none; animation: hero-glow 8s ease-in-out infinite alternate; }
+    @keyframes hero-glow { from { transform: translate3d(0, -4px, 0) scale(.94); opacity: .72; } to { transform: translate3d(-10px, 8px, 0) scale(1.04); opacity: 1; } }
     .hero-inner { max-width: 800px; }
     .eyebrow { margin: 0 0 12px; color: var(--green); font-size: .91rem; font-weight: 650; letter-spacing: .02em; }
     h1 { max-width: 760px; margin: 0; font-size: clamp(2.8rem, 8vw, 5.7rem); line-height: 1.04; letter-spacing: -.065em; }
@@ -111,6 +113,11 @@
     .experience-company { margin: 3px 0 0; color: var(--green); font-weight: 650; }
     .experience-dates { margin: 1px 0 0; color: var(--muted); font-size: .86rem; }
     .experience-card .tool-tags { margin-top: 15px; }
+    .about-note, .skill-card, .experience-card, .project-card, .contact-panel { transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; }
+    .about-note:hover, .skill-card:hover, .experience-card:hover, .contact-panel:hover { transform: translateY(-3px); border-color: rgba(74, 222, 128, .42); box-shadow: 0 12px 30px rgba(0, 0, 0, .2), 0 0 20px rgba(74, 222, 128, .07); }
+    .project-card:hover { border-color: rgba(74, 222, 128, .42); box-shadow: 0 12px 30px rgba(0, 0, 0, .24), 0 0 20px rgba(74, 222, 128, .07); }
+    .js .scroll-reveal { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--reveal-delay, 0ms); }
+    .js .scroll-reveal.is-visible { opacity: 1; transform: none; }
     .projects-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 18px; }
     .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
     .project-card { overflow: hidden; }
@@ -218,6 +225,7 @@
       .nav-links.open { display: flex; }
       .nav-links a { padding: 11px 8px; }
       .hero { padding-top: 82px; }
+      .hero::before { top: -18px; right: -8%; width: min(70vw, 330px); }
       .hero-foot { gap: 8px 12px; }
       .hero-foot span + span::before { margin-right: 12px; }
       section.content-section { padding: 64px 0; }
@@ -703,6 +711,24 @@
     });
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+      const revealTargets = document.querySelectorAll('.about-note, .skill-card, .experience-card, .project-card, .edu-item, .contact-panel');
+      revealTargets.forEach((element, index) => {
+        element.classList.add('scroll-reveal');
+        element.style.setProperty('--reveal-delay', (index % 4) * 70 + 'ms');
+        revealObserver.observe(element);
+      });
+    }
+
     // Architecture diagrams: add travelling packets and reveal on scroll
     document.querySelectorAll('.arch-link').forEach((link) => {
       const packet = document.createElement('span');
@@ -724,6 +750,7 @@
   </script>
 </body>
 </html>
+
 
 
 
