@@ -149,6 +149,9 @@
     .contact-panel p { max-width: 600px; margin: 0; color: var(--muted); }
     .contact-panel p a { color: var(--green); text-decoration: none; }
     .contact-panel p a:hover { text-decoration: underline; }
+    .contact-socials { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .contact-socials a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--green); font-size: .84rem; font-weight: 650; text-decoration: none; transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+    .contact-socials a:hover { transform: translateY(-2px); border-color: rgba(74, 222, 128, .5); background: rgba(74, 222, 128, .07); }
     footer { padding: 24px 0 32px; border-top: 1px solid var(--line); color: #8592a5; font-size: .83rem; }
     .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
     .arch { margin: 22px 0 0; padding: 22px 20px 18px; border: 1px solid var(--line); border-radius: 14px; background: radial-gradient(ellipse at 50% 0%, rgba(74, 222, 128, .07), transparent 60%), #0a1120; }
@@ -245,8 +248,8 @@
       <a class="brand" href="#home" aria-label="Harinath, home">Harinath<span>.</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <div class="nav-links" id="primary-nav">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
+
+
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
@@ -681,6 +684,10 @@
             <p class="section-kicker">Contact</p>
             <h2 class="section-heading">Let's connect.</h2>
             <p>Interested in DevOps, cloud, or automation? Get in touch:<br><a href="mailto:harinaths1312@gmail.com">harinaths1312@gmail.com</a><br><a href="tel:+916385809058">+91 63858 09058</a></p>
+            <div class="contact-socials" aria-label="Social profiles">
+              <a href="https://www.linkedin.com/in/harinath-srinivasan-6b3a33213/" target="_blank" rel="noopener noreferrer" aria-label="Open Harinath's LinkedIn profile in a new tab">LinkedIn</a>
+              <a href="https://github.com/Harinaths1213" target="_blank" rel="noopener noreferrer" aria-label="Open Harinath's GitHub profile in a new tab">GitHub</a>
+            </div>
           </div>
           <a class="button" href="mailto:harinaths1312@gmail.com">Email me</a>
         </div>
@@ -750,6 +757,8 @@
   </script>
 </body>
 </html>
+
+
 
 
 
