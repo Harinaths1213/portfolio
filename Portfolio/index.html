@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -59,12 +59,14 @@
     .hero { position: relative; isolation: isolate; padding: clamp(72px, 12vw, 144px) 0 92px; }
     .hero::before { content: ""; position: absolute; z-index: -1; top: 10px; right: -5%; width: min(42vw, 430px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(74, 222, 128, .15), rgba(74, 222, 128, .05) 45%, transparent 72%); filter: blur(8px); pointer-events: none; animation: hero-glow 8s ease-in-out infinite alternate; }
     @keyframes hero-glow { from { transform: translate3d(0, -4px, 0) scale(.94); opacity: .72; } to { transform: translate3d(-10px, 8px, 0) scale(1.04); opacity: 1; } }
-    .hero-inner { max-width: 800px; }
+    .hero-inner { max-width: none; display: grid; grid-template-columns: 260px minmax(0, 1fr); align-items: center; gap: clamp(32px, 6vw, 72px); }
+    .hero-copy { min-width: 0; width: 100%; max-width: 800px; grid-column: 2; grid-row: 1; }
+    .hero-portrait { display: block; width: 260px; height: 260px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; justify-self: start; grid-column: 1; grid-row: 1; }
     .eyebrow { margin: 0 0 12px; color: var(--green); font-size: .91rem; font-weight: 650; letter-spacing: .02em; }
     h1 { max-width: 760px; margin: 0; font-size: clamp(2.8rem, 8vw, 5.7rem); line-height: 1.04; letter-spacing: -.065em; }
     h1 span { color: var(--green); }
     .role { margin: 20px 0 12px; color: #cdd7e5; font-size: clamp(1.15rem, 2.2vw, 1.45rem); font-weight: 650; }
-    .headline-detail { max-width: 760px; margin: -4px 0 12px; color: var(--green); font-size: clamp(.88rem, 1.45vw, 1rem); font-weight: 650; }
+    .headline-detail { max-width: 760px; overflow-wrap: anywhere; margin: -4px 0 12px; color: var(--green); font-size: clamp(.88rem, 1.45vw, 1rem); font-weight: 650; }
     .intro { max-width: 680px; margin: 0; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.1rem); }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
     .button {
@@ -208,6 +210,8 @@
     .js .arch.in-view > .arch-flow > :nth-child(7) { transition-delay: .9s; }
     .js .arch.in-view .arch-note { transition-delay: 1s; }
     @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 220px minmax(0, 1fr); gap: 24px; }
+      .hero-portrait { width: 220px; height: 220px; }
       .arch-packet { top: 0; left: -2px; animation-name: packet-y; }
       .arch-flow { flex-direction: column; }
       .arch-link { flex-basis: 26px; width: 2px; height: auto; margin: 6px auto; background: linear-gradient(180deg, rgba(74, 222, 128, .2) 0%, rgba(74, 222, 128, .2) 35%, #b7ffd0 50%, rgba(74, 222, 128, .2) 65%, rgba(74, 222, 128, .2) 100%); background-size: 100% 300%; animation-name: arch-flow-v; }
@@ -216,11 +220,16 @@
       .arch-link::after { top: auto; bottom: -4px; }
     }
     @media (max-width: 760px) {
+      .hero-inner { grid-template-columns: 220px minmax(0, 1fr); gap: 24px; }
+      .hero-portrait { width: 220px; height: 220px; }
       .about-grid { grid-template-columns: 1fr; gap: 24px; }
       .skills-grid, .projects-grid { grid-template-columns: 1fr 1fr; }
       .contact-panel { align-items: start; flex-direction: column; }
     }
     @media (max-width: 560px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 24px; }
+      .hero-portrait { width: 180px; height: 180px; justify-self: center; grid-column: 1; grid-row: 1; }
+      .hero-copy { grid-column: 1; grid-row: 2; }
       .wrap { width: min(calc(100% - 32px), var(--max)); }
       .nav-row { min-height: 64px; }
       .menu-toggle { display: inline-flex; }
@@ -262,19 +271,22 @@
   <main>
     <section class="hero wrap" id="home">
       <div class="hero-inner">
-        <p class="eyebrow">Hello, I'm</p>
-        <h1>Harinath<span>.</span>S</h1>
-        <p class="role">Junior DevOps Engineer</p>
-        <p class="headline-detail">2+ Years of Experience | AWS | Azure | CI/CD | Docker | Kubernetes | Terraform</p>
-        <p class="intro">Passionate about DevOps, cloud computing, automation, and CI/CD. I enjoy building reliable, scalable infrastructure with modern technologies.</p>
-        <div class="actions">
-          <a class="button" href="#projects">View Projects</a>
-          <a class="button secondary" href="#contact">Get in Touch</a>
-        </div>
-        <div class="hero-foot" aria-label="Areas of interest">
-          <span>Cloud Computing</span>
-          <span>CI/CD</span>
-          <span>Automation</span>
+        <img class="hero-portrait" src="assets/profile.webp" alt="Portrait of Harinath.S" width="520" height="520" loading="eager" decoding="async" fetchpriority="high">
+        <div class="hero-copy">
+          <p class="eyebrow">Hello, I'm</p>
+          <h1>Harinath<span>.</span>S</h1>
+          <p class="role">Junior DevOps Engineer</p>
+          <p class="headline-detail">2+ Years of Experience | AWS | Azure | CI/CD | Docker | Kubernetes | Terraform</p>
+          <p class="intro">Passionate about DevOps, cloud computing, automation, and CI/CD. I enjoy building reliable, scalable infrastructure with modern technologies.</p>
+          <div class="actions">
+            <a class="button" href="#projects">View Projects</a>
+            <a class="button secondary" href="#contact">Get in Touch</a>
+          </div>
+          <div class="hero-foot" aria-label="Areas of interest">
+            <span>Cloud Computing</span>
+            <span>CI/CD</span>
+            <span>Automation</span>
+          </div>
         </div>
       </div>
     </section>
